@@ -1,0 +1,241 @@
+/* ===== Feedback.css (Professional Event Theme) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+/* ===== Variables ===== */
+:root {
+  --primary: #ff5a5f;
+  --secondary: #ff8a5c;
+  --dark: #0c0f1a;
+  --card: rgba(20, 25, 40, 0.88);
+  --border: rgba(255, 120, 90, 0.25);
+  --text: #eef2ff;
+  --muted: #9aa6c0;
+}
+
+/* ===== Wrapper ===== */
+.feedback-wrapper {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #1a1f35, #0c0f1a);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ===== Card ===== */
+.feedback-card {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  max-width: 520px;
+  width: 100%;
+  padding: 40px 35px;
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+  transition: all 0.35s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 
+    0 30px 60px rgba(255, 90, 95, 0.25),
+    0 0 0 1px rgba(255, 120, 90, 0.4) inset;
+}
+
+/* soft glow orb */
+.feedback-card::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(255,120,90,0.15), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* countdown style accent */
+.feedback-card::after {
+  content: '40 • 18 • 45 • 48';
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: rgba(255, 120, 90, 0.15);
+  letter-spacing: 4px;
+  pointer-events: none;
+}
+
+/* ===== Title ===== */
+.feedback-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #ffffff, #ffb199);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Subtitle ===== */
+.feedback-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  border-bottom: 2px solid rgba(255,120,90,0.2);
+  padding-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.feedback-subtitle span {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* ===== Form ===== */
+.form-group {
+  margin-bottom: 26px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #b8c6e3;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+/* ===== Inputs ===== */
+.form-control {
+  width: 100%;
+  padding: 15px 18px;
+  background: rgba(0,0,0,0.45);
+  border: 1.5px solid #2a2f45;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.form-control::placeholder {
+  color: #7c8aa5;
+}
+
+.form-control:hover {
+  border-color: var(--secondary);
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 12px rgba(255, 90, 95, 0.4);
+  background: rgba(10, 15, 25, 0.9);
+}
+
+/* textarea */
+textarea.form-control {
+  min-height: 120px;
+  border-radius: 25px;
+  resize: vertical;
+}
+
+/* remove number arrows */
+input[type=number].form-control {
+  -moz-appearance: textfield;
+}
+input[type=number].form-control::-webkit-inner-spin-button,
+input[type=number].form-control::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ===== Button ===== */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 90, 95, 0.35);
+}
+
+/* shine animation */
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.5),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(255, 120, 90, 0.5);
+  background: linear-gradient(45deg, #ff7a7f, #ff9f70);
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  background: #555;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .feedback-card {
+    padding: 30px 20px;
+  }
+
+  .feedback-title {
+    font-size: 2rem;
+  }
+
+  .feedback-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+
+  .feedback-card::after {
+    font-size: 0.6rem;
+  }
+}
